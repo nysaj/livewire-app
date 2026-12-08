@@ -1,9 +1,9 @@
 <div class="max-w-2xl mx-auto p-6">
-    <flux:heading size="x1" class="mb-5">記事作成ページ</flux:heading>
+    <flux:heading size="xl" class="mb-5">記事作成ページ</flux:heading>
 
     {{-- フラッシュメッセージ （投稿直後のみ表示） --}}
     @if (session('status'))
-        <div class="mb4 p-4 rounded-lg bg-green-100 text-green-800 border border-green300">
+        <div class="mb-4 p-4 rounded-lg bg-green-100 text-green-800 border border-green-300">
             {{ session('status') }}
         </div>   
     @endif

@@ -7,10 +7,13 @@ use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Livewire\CreatePost;
+use App\Livewire\ShowPosts;
 
 Route::get('/', function () {
     return view('welcome');
 })->name('home');
+
+Route::get('/posts', ShowPosts::class)->name('posts');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function(){

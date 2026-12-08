@@ -24,7 +24,7 @@ class CreatePost extends Component
         $this->validate();
 
         // 2. ログイン中のユーザーIDを紐づけてDBに保存
-        Post::created([
+        Post::create([
             'title' => $this->title,
             'body' => $this->body,
             'user_id' => Auth::id(),

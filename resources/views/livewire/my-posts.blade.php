@@ -1,7 +1,14 @@
-<div class="max-w-4xl mx-auto p-6 space-y-6">
-    <div class="flex justify-between items-center mb-6 gap-4">
-        <flux:heading size="xl" level="1">自分の記事投稿一覧</flux:heading>
+<div>
+    <flux:heading size="xl" class="mb-5">自分の記事一覧</flux:heading>
 
+    <div class="flex justify-between items-center mb-6 gap-4">
+        <flux:input
+            wire:model.live="search"
+            icon="magnifying-glass"
+            class="w-64"
+            placeholder="タイトルで検索"
+        />
+    
         @auth
             <flux:button href="{{ route('posts.create') }}" wire:navigate variant="primary">
                 新規作成
@@ -10,7 +17,7 @@
     </div>
 
     @if (session('status'))
-        <div class="p-4 bg-green-100 text-green-700 rounded">
+        <div class="p-4 bg-green-100 text-green-700 rounded mb-4">
             {{ session('status') }}    
         </div>        
     @endif
@@ -21,7 +28,7 @@
             <flux:heading size="lg" level="2">{{ $post->title }}</flux:heading>
             <div class="flex items-center gap-2 shrink-0 mt-2">
                 <flux:button 
-                    href="posts/{{ $post->id }}/edit"
+                    href="{{ route('posts.edit', $post) }}"
                     wire:navigate
                     icon="pencil-square"
                     size="sm"    
@@ -37,6 +44,8 @@
             </div>    
         </article>        
     @endforeach
-
-    {{ $posts->links() }}
+    
+    <div class="mt-6">
+        {{ $posts->links() }}
+    </div>
 </div>

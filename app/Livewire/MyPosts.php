@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Post;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -13,9 +14,17 @@ class MyPosts extends Component
 {
     use WithPagination;
 
-    public function delete($id): void
+    #[Url]
+    public $search = '';
+
+    public function updatedSearch()
     {
-        $post = Post::find($id);
+        $this->resetPage();
+    }
+
+    public function delete($id)
+    {
+        $post = Post::findOrFail($id);
 
         if ($post->user_id !== Auth::id()){
             abort(403);
@@ -28,7 +37,8 @@ class MyPosts extends Component
 
     public function render()
     {
-        $posts = Post::where('user_id', Auth::id())
+        $posts = Auth::user()->posts()
+        ->where('title', 'like', '%' . $this->search . '%')
         ->latest()
         ->paginate(10);
 

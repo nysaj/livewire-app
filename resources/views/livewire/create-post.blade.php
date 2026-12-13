@@ -1,5 +1,5 @@
 <div class="max-w-2xl mx-auto p-6">
-    <flux:heading size="xl" level="1" class="mb-5">記事作成ページ</flux:heading>
+    <flux:heading size="xl" class="mb-5">記事作成ページ</flux:heading>
 
     {{-- フラッシュメッセージ （投稿直後のみ表示） --}}
     @if (session('status'))

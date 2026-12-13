@@ -1,5 +1,5 @@
 <div class="max-w-2xl mx-auto p-6">
-    <flux:heading size="xl" level="1" class="mb-5">記事編集ページ</flux:heading>
+    <flux:heading size="xl" class="mb-5">記事編集ページ</flux:heading>
 
     <form wire:submit="update" class="space-y-6">
         <flux:input wire:model="title" label="タイトル" placeholder="記事のタイトルを入力"/>

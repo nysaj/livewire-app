@@ -7,6 +7,7 @@ use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Livewire\CreatePost;
+use App\Livewire\Dashboard;
 use App\Livewire\EditPost;
 use App\Livewire\MyPosts;
 use App\Livewire\ShowPosts;
@@ -16,12 +17,10 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-Route::get('/posts', ShowPosts::class)->name('posts.index');
-
 Route::middleware(['auth'])->group(function () {
-    Route::get('/dashboard', function(){
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', Dashboard::class)
+    ->middleware('auth', 'verified')
+    ->name('dashboard');
 
     Route::get('/posts/create', CreatePost::class)->name('posts.create');
     Route::get('/my-posts', MyPosts::class)->name('my-posts');
@@ -45,4 +44,5 @@ Route::middleware(['auth'])->group(function () {
             ->name('two-factor.show');
 });
 
+Route::get('/posts', ShowPosts::class)->name('posts.index');
 Route::get('/posts/{post}', ShowPost::class)->name('posts.show');

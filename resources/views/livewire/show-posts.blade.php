@@ -1,36 +1,33 @@
 <div class="space-y-4">
-    <div class="flex items-center justify-between">
-        <flux:heading size="xl" class="mb-5">記事一覧</flux:heading>
+    <flux:heading size="xl" class="mb-5">記事ページ</flux:heading>
+
+    <div class="flex items-center justify-between mt-6 mb-6 gap-4">
+        <flux:input
+            wire:model.live="search"
+            icon="magnifying-glass"
+            class="w-64"
+            placeholder="タイトルで検索"
+        />
 
         @auth
-            <flux:button href="{{ route('posts.create') }}" variant="primary" wire:navigate>
+            <flux:button href="{{ route('posts.create') }}" wire:navigate variant="primary">
                 新規作成
             </flux:button>
         @endauth
     </div>
 
-    <div class="grid gap-4">
-        @foreach ($posts as $post)
-            <a href="{{ route('posts.show', $post) }}"" wire:navigate class="block">
-                <div class=" p-5 space-y-2">
-                    <div class="flex items-center justify-between text-sm">
-                        {{ $post->created_at->format('y/m/d') }}
-                    </div>
+    @foreach ($posts as $post)
+        <a href="{{ route('posts.show', $post) }}"" wire:navigate class="block">
+            <flux:text class="mt-4">{{ $post->created_at->format('y/m/d') }}</flux:text>
+            <flux:heading size="lg" level="2" class="mt-2">{{ $post->title }}</flux:heading>
+            <flux:text class="mt-2">{{ Str::limit($post->body, 100) }}</flux:text>
+            <flux:text class="mt-4">投稿者： {{ $post->user->name }}</flux:text>
+        </a>
+    @endforeach
 
-                    <h2 class="text-lg font-bold">
-                        {{ $post->title }}
-                    </h2>
-
-                    <p class="text-sm">
-                        {{ Str::limit($post->body, 100) }}
-                    </p>
-
-                    <div class="text-sm">
-                        投稿者： {{ $post->user->name }}
-                    </div>
-                </div>
-            </a>
-        @endforeach
+        <div class="mt-6">
+            {{ $posts->links() }}
+        </div>
     </div>
 
 </div>

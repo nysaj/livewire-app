@@ -32,6 +32,10 @@ class EditPost extends Component
 
     public function update(): void
     {
+        if ($this->post->user_id !== Auth::id()) {
+            abort(403);
+        }
+
         $this->validate();
 
         $this->post->update([

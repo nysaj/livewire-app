@@ -16,6 +16,10 @@
         @endauth
     </div>
 
+    <div>
+        全{{ $posts->total() }}件
+    </div>
+
     @foreach ($posts as $post)
         <a href="{{ route('posts.show', $post) }}"" wire:navigate class="block">
             <flux:text class="mt-4">{{ $post->created_at->format('y/m/d') }}</flux:text>

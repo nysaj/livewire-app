@@ -16,6 +16,10 @@
         @endauth
     </div>
 
+    <div>
+        全{{ $posts->total() }}件
+    </div>
+
     @if (session('status'))
         <div class="p-4 bg-green-100 text-green-700 rounded mb-4">
             {{ session('status') }}    

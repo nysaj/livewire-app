@@ -2,11 +2,17 @@
     <flux:heading size="xl" class="mb-5">ダッシュボード</flux:heading>
 
     <div class="grid auto-rows-min gap-4 md:grid-cols-3">
-        <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 p-6 flex flex-col justify-between">
-            <flux:heading size="lg">あなたの総投稿数</flux:heading>
-            <p class="text-[80px] font-bold leading-none mt-4">
-                {{ $totalPosts }}
-            </p>
+        <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 p-6">
+            <flux:heading size="lg">全記事数</flux:heading>
+            <p class="text-[80px] font-bold mt-4">{{ $allPosts }}</p>
+        </div>
+        <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 p-6">
+            <flux:heading size="lg">自分の記事数</flux:heading>
+            <p class="text-[80px] font-bold mt-4">{{ $totalPosts }}</p>
+        </div>
+        <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 p-6">
+            <flux:heading size="lg">登録ユーザー数</flux:heading>
+            <p class="text-[80px] font-bold mt-4">{{ $totalUsers }}</p>
         </div>
 
         <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 p-6 flex flex-col gap-3 md:col-span-2">

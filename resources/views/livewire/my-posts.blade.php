@@ -1,4 +1,4 @@
-<div>
+<div class="max-w-4xl 2xl:max-w-[1600px] mx-auto p-6 mt-12 space-y-6">
     <flux:heading size="xl" class="mb-5">自分の記事一覧</flux:heading>
 
     <div class="flex justify-between items-center mb-6 gap-4">

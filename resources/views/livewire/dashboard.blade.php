@@ -15,7 +15,7 @@
             <p class="text-[80px] font-bold mt-4">{{ $totalUsers }}</p>
         </div>
 
-        <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 p-6 flex flex-col gap-3 md:col-span-2">
+        <div class="rounded-xl border border-neutral-200 dark:border-neutral-700 p-6 flex flex-col gap-3 md:col-span-3">
             <flux:heading size="lg" class="mb-2">クイックアクション</flux:heading>
             <div class="flex flex-wrap gap-3">
                 <flux:button href="{{ route('posts.create') }}" icon="plus" variant="primary" wire:navigate>

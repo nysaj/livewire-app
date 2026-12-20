@@ -31,9 +31,17 @@
         </article>
     @endforeach
 
-        <div class="mt-6">
-            {{ $posts->links() }}
-        </div>
+    <div class="mt-6">
+        {{ $posts->links() }}
+    </div>
+
+    <div id="back-to-top" class="fixed bottom-4 right-4">
+        <flux:button
+            type="button"
+            variant="primary"
+        >
+            ↑ Topへ戻る
+        </flux:button>
     </div>
 
 </div>

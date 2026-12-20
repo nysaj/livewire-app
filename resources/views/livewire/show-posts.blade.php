@@ -21,12 +21,14 @@
     </div>
 
     @foreach ($posts as $post)
-        <a href="{{ route('posts.show', $post) }}"" wire:navigate class="block">
-            <flux:text class="mt-4">{{ $post->created_at->format('y/m/d') }}</flux:text>
-            <flux:heading size="lg" level="2" class="mt-2">{{ $post->title }}</flux:heading>
-            <flux:text class="mt-2">{{ Str::limit($post->body, 100) }}</flux:text>
-            <flux:text class="mt-4">投稿者： {{ $post->user->name }}</flux:text>
-        </a>
+        <article class="p-4 rounded-lg dark:bg-stone-900">
+            <a href="{{ route('posts.show', $post) }}" wire:navigate class="block">
+                <flux:text class="mt-4">{{ $post->created_at->format('y/m/d') }}</flux:text>
+                <flux:heading size="lg" level="2" class="mt-2">{{ $post->title }}</flux:heading>
+                <flux:text class="mt-2">{{ Str::limit($post->body, 100) }}</flux:text>
+                <flux:text class="mt-4">投稿者： {{ $post->user->name }}</flux:text>
+            </a>
+        </article>
     @endforeach
 
         <div class="mt-6">

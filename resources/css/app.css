@@ -52,7 +52,7 @@
     .dark {
         --color-accent: var(--color-emerald-600);
         --color-accent-content: var(--color-emerald-400);
-        --color-accent-foreground: var(--color-neutral-800);
+        --color-accent-foreground: var(--color-white);
     }
 }
 
